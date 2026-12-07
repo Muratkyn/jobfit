@@ -1,16 +1,9 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
 
 from jobfit.config import settings
+from jobfit.routers import health, jobs
 
 app = FastAPI(title=settings.app_name)
 
-
-class HealthResponse(BaseModel):
-    status: str
-    app: str
-
-
-@app.get("/health", response_model=HealthResponse)
-def health() -> HealthResponse:
-    return HealthResponse(status="ok", app=settings.app_name)
+app.include_router(health.router)
+app.include_router(jobs.router)
