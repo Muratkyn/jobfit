@@ -1,0 +1,26 @@
+[project]
+name = "jobfit"
+version = "0.1.0"
+description = "Job-hunt assistant: RAG over your CV and job descriptions, served with FastAPI and MCP"
+readme = "README.md"
+authors = [
+    { email = "muratk1845@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.165.2",
+    "pydantic-settings>=2.16.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
